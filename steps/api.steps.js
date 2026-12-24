@@ -31,9 +31,24 @@ When('faço login pela API', async ({ request, ctx }) => {
   ctx.token = ctx.corpo.accessToken;
 });
 
+//DESAFIO: Login através da API utilizando usuário do .env
+Given('que fiz login pela API', async ({ request, ctx }) => {
+  const usuariosApi = new UsuariosApi(request);
+  ctx.resposta = await usuariosApi.login(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);
+  ctx.corpo = await ctx.resposta.json();
+  ctx.token = ctx.corpo.accessToken;
+});
+
 When('consulto a minha conta pela API', async ({ request, ctx }) => {
   const contaApi = new ContaApi(request);
   ctx.resposta = await contaApi.consultar(ctx.token);
+  ctx.corpo = await ctx.resposta.json();
+});
+
+//DESAFIO: Criar um passo para fazer um depósito pela API
+When('faço um depósito de {int} pela API', async ({ request, ctx }, amount) => {  
+  const contaApi = new ContaApi(request);
+  ctx.resposta = await contaApi.depositar(ctx.token, amount);
   ctx.corpo = await ctx.resposta.json();
 });
 
