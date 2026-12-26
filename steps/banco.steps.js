@@ -11,7 +11,7 @@ When('preencho o valor do depósito com {string}', async ({page}, arg) => {
   await bancoPage.preencherValorDeposito(arg);
 });
 
-When('clico no botão {string}', async ({page}) => {
+When('clico no botão {string}', async ({page}, arg) => {
   const bancoPage = new BancoPage(page);
   await bancoPage.confirmarDeposito();
 });
