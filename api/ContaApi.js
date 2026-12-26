@@ -15,7 +15,7 @@ export class ContaApi {
 
   async depositar(token, amount = 100, description = "Depósito API") {
     return await this.request.post('/api/banking/deposits',{ 
-          headers: { Authorization: `Bearer ${token}` },
+           headers: { Authorization: `Bearer ${token}` },
          //data = body para o metodo POST
           data: { amount, description }
       });
